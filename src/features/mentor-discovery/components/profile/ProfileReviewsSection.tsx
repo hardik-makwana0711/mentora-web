@@ -38,7 +38,7 @@ export function ProfileReviewsSection({
   return (
     <ProfileSectionWrapper
       id="reviews"
-      heading={tr.reviews}
+      heading={tr.reviewsHeading}
       sectionRef={sectionRef}
       actions={actions}
     >

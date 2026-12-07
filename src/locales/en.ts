@@ -1082,6 +1082,7 @@ export const en = {
   teachingStyle: 'Teaching style',
   verified: 'Verified',
   reviews: 'reviews',
+  reviewsHeading: 'Reviews',
   parentReview: 'Parent review',
   successStory: 'Success',
   skip: 'Skip',

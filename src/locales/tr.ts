@@ -1080,6 +1080,7 @@ export const tr: { [K in keyof Strings]: string } = {
   teachingStyle: 'Öğretim tarzı',
   verified: 'Doğrulandı',
   reviews: 'değerlendirme',
+  reviewsHeading: 'Değerlendirme',
   parentReview: 'Veli yorumu',
   successStory: 'Başarı',
   skip: 'Geç',
