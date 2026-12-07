@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useStrings } from '@/constants/strings';
+import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 
 export type LegalBlock =
   | { type: 'p'; text: string }
@@ -99,6 +100,7 @@ export function LegalPageLayout({
             <img src="/master-icon.png" alt="" aria-hidden className="size-8 object-contain" />
             <span className="text-lg font-bold text-[var(--color-m-text)]">{tr.appName}</span>
           </Link>
+          <LanguageSwitcher className="ml-auto" />
         </div>
       </header>
 

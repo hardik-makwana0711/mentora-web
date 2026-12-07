@@ -28,7 +28,7 @@ const TEACHING_FORMATS: ReadonlyArray<{
 ];
 
 const EXAM_CHIPS = ['LGS', 'YKS', 'TYT', 'AYT', 'TOEFL'] as const;
-const GRADE_NUMBERS = [8, 9, 10, 11, 12] as const;
+const GRADE_NUMBERS = [5, 6, 7, 8, 9, 10, 11, 12] as const;
 
 function FilterSection({
   icon,
