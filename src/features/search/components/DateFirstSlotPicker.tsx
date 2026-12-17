@@ -16,13 +16,22 @@ interface DateGroup {
   slots: AvailabilityWindow[];
 }
 
+function localTimeZoneLabel(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  } catch {
+    return 'UTC';
+  }
+}
+
 function groupSlotsByDate(
   slots: AvailabilityWindow[],
   dateLocale: ReturnType<typeof getDateFnsLocale>
 ): DateGroup[] {
   const map = new Map<string, AvailabilityWindow[]>();
   for (const slot of slots) {
-    const key = slot.start.slice(0, 10);
+    // Group by the viewer's local day, the same zone the slot times are shown in.
+    const key = format(parseISO(slot.start), 'yyyy-MM-dd');
     if (!map.has(key)) map.set(key, []);
     map.get(key)!.push(slot);
   }
@@ -131,8 +140,11 @@ export function DateFirstSlotPicker({
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-m-text-muted)]">
             {tr.bookingStepSelectTime}
           </p>
-          <p className="mb-3 text-sm text-[var(--color-m-text)] capitalize">
+          <p className="mb-1 text-sm text-[var(--color-m-text)] capitalize">
             {dateGroups.find((g) => g.dateKey === activeDate)?.dateLabel}
+          </p>
+          <p className="mb-3 text-xs text-[var(--color-m-text-muted)]">
+            {tr.timesShownInZone.replace('{tz}', localTimeZoneLabel())}
           </p>
           <ul className="grid gap-2 sm:grid-cols-3">
             {activeDateSlots.map((slot) => {

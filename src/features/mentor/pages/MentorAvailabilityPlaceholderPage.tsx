@@ -72,7 +72,22 @@ function buildSavePayload(
     };
   });
 
-  return { weeklyAvailability, overrides: mappedOverrides };
+  return { timeZone: deviceTimeZone(), weeklyAvailability, overrides: mappedOverrides };
+}
+
+/** The mentor's own IANA zone, e.g. Europe/Istanbul or Asia/Kolkata. */
+function deviceTimeZone(): string | undefined {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Lessons start on the hour, so keep picked times on :00. */
+function toWholeHour(v: string): string {
+  const m = /^(\d{2}):(\d{2})$/.exec(v);
+  return m ? `${m[1]}:00` : v;
 }
 
 function hasTimeOverlap(ranges: TimeRange[], start: string, end: string, skipIdx = -1): boolean {
@@ -167,8 +182,9 @@ function TimeModal({
               </label>
               <input
                 type="time"
+                step={3600}
                 value={startTime}
-                onChange={(e) => onStartChange(e.target.value)}
+                onChange={(e) => onStartChange(toWholeHour(e.target.value))}
                 className="w-full rounded-xl border border-[var(--color-m-card-border)] bg-[var(--color-surface-bg)] px-4 py-3 text-base text-[var(--color-m-text)] outline-none focus:border-[var(--color-brand-primary)]"
               />
             </div>
@@ -178,8 +194,9 @@ function TimeModal({
               </label>
               <input
                 type="time"
+                step={3600}
                 value={endTime}
-                onChange={(e) => onEndChange(e.target.value)}
+                onChange={(e) => onEndChange(toWholeHour(e.target.value))}
                 className="w-full rounded-xl border border-[var(--color-m-card-border)] bg-[var(--color-surface-bg)] px-4 py-3 text-base text-[var(--color-m-text)] outline-none focus:border-[var(--color-brand-primary)]"
               />
             </div>
@@ -822,7 +839,12 @@ export default function MentorAvailabilityPlaceholderPage() {
       toast.success(tr.availabilitySaveSuccess);
       await qc.invalidateQueries({ queryKey: qk.mentorAvailability });
     },
-    onError: () => toast.error(tr.availabilitySaveError),
+    onError: (err: unknown) => {
+      const status = (err as { response?: { status?: number } })?.response?.status;
+      if (status === 400 || status === 422) toast.error(tr.availabilityErrHours);
+      else if (status === 401 || status === 403) toast.error(tr.availabilityErrAccount);
+      else toast.error(tr.availabilitySaveError);
+    },
   });
 
   function handleSave() {
@@ -850,6 +872,11 @@ export default function MentorAvailabilityPlaceholderPage() {
   return (
     <div>
       <PageHeader title={tr.navAvailability} description={tr.availabilityPageDescription} />
+      {deviceTimeZone() ? (
+        <p className="-mt-2 mb-4 text-xs text-[var(--color-m-text-muted)]">
+          {tr.availabilityTimeZoneNote.replace('{tz}', deviceTimeZone()!)}
+        </p>
+      ) : null}
 
       {/* Tab selector */}
       <div className="mb-6 flex rounded-xl border border-[var(--color-m-card-border)] bg-[var(--color-m-card)] p-1">

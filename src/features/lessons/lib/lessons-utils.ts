@@ -191,8 +191,11 @@ export function sessionStatusFromItem(item: LessonSessionListItem): string | und
   return item.badge ?? undefined;
 }
 
+/** Day key (yyyy-MM-dd) in the viewer's own time zone, so it matches the times shown. */
 export function calendarDateKey(iso: string): string {
-  return iso.slice(0, 10);
+  if (!iso.includes('T')) return iso.slice(0, 10);
+  const d = parseISO(iso);
+  return Number.isNaN(d.getTime()) ? iso.slice(0, 10) : format(d, 'yyyy-MM-dd');
 }
 
 export function filterSessionsByDate<T extends { scheduled_at?: string; session_date?: string }>(
@@ -202,7 +205,7 @@ export function filterSessionsByDate<T extends { scheduled_at?: string; session_
   return sessions
     .filter((s) => {
       const raw = sessionScheduledAt(s);
-      return raw?.startsWith(dateKey);
+      return raw ? calendarDateKey(raw) === dateKey : false;
     })
     .sort((a, b) => {
       const da = sessionScheduledAt(a);

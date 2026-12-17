@@ -22,6 +22,7 @@ import { checkoutBooking } from '@/services/bookings.service';
 import { fetchParentWalletMe } from '@/services/parent-wallet.service';
 import { formatSubject } from '@/features/search/lib/format-labels';
 import { useStrings, tr } from '@/constants/strings';
+import { bookingErrorMessage } from '@/features/search/lib/booking-error';
 import type { BookingFlowState, BookingSlotSummary, BookingSummary } from '@/types/booking';
 
 type LocationState = {
@@ -87,7 +88,8 @@ export default function BookingCheckoutPage() {
     enabled: role === 'parent',
   });
 
-  const walletCredits = walletQ.data?.credit_balance ?? walletQ.data?.balance ?? null;
+  const walletCredits =
+    walletQ.data?.availableCredits ?? walletQ.data?.credit_balance ?? walletQ.data?.balance ?? null;
 
   if (!booking?.booking_id) {
     return (
@@ -149,7 +151,8 @@ export default function BookingCheckoutPage() {
               <div className="flex justify-between gap-4 border-t border-[var(--color-m-card-border)] pt-3">
                 <dt className="text-[var(--color-m-text-muted)]">{tr.bookingRemainingBalance}</dt>
                 <dd className="font-semibold text-[var(--color-m-text)]">
-                  {Math.max(0, walletCredits - (confirmed.used_credits ?? 0))} {tr.creditsUnit}
+                  {/* Credits for this lesson were already taken out of the available balance. */}
+                  {Math.max(0, walletCredits)} {tr.creditsUnit}
                 </dd>
               </div>
             )}
@@ -214,12 +217,9 @@ export default function BookingCheckoutPage() {
       });
       toast.success(tr.bookingConfirmed);
       invalidateMeetQueries(qc, role);
+      void qc.invalidateQueries({ queryKey: ['parent-wallet'] });
     } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } }; message?: string })?.response?.data
-          ?.message ??
-        (err as Error)?.message ??
-        tr.checkoutFailed;
+      const msg = bookingErrorMessage(err, tr, tr.checkoutFailed);
       toast.error(msg);
     } finally {
       setIsProcessing(false);

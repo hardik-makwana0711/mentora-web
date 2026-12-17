@@ -21,6 +21,7 @@ import { useStrings } from '@/constants/strings';
 import { useRoleBase } from '@/features/profile/hooks/useRoleBase';
 import { useAuthStore } from '@/app/store/authStore';
 import type { AvailabilityWindow } from '@/types/search';
+import { bookingErrorMessage } from '@/features/search/lib/booking-error';
 
 export default function BookingStartPage() {
   const tr = useStrings();
@@ -132,11 +133,7 @@ export default function BookingStartPage() {
         },
       });
     } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } }; message?: string })?.response?.data
-          ?.message ??
-        (err as Error)?.message ??
-        tr.bookingCreateFailed;
+      const msg = bookingErrorMessage(err, tr, tr.bookingCreateFailed);
       toast.error(msg);
     } finally {
       setIsSubmitting(false);
