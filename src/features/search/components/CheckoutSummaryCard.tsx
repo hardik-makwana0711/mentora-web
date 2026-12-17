@@ -9,23 +9,26 @@ type Props = {
 export function CheckoutSummaryCard({ booking, walletCredits }: Props) {
   const tr = useStrings();
   const plan = booking.plan_type ?? booking.selected_plan ?? 'single_lesson';
-  const isPackage = plan !== 'use_remaining_credits';
+  const used = booking.used_credits ?? 0;
+  const purchased = booking.purchased_credits ?? 0;
+  const isPackage = plan !== 'use_remaining_credits' && purchased > 0;
+  // walletCredits is the parent's available balance. For wallet bookings this lesson's credits are
+  // already held (taken out of "available"), so the balance before booking is available + used.
   const initialBalance =
-    (booking.total_credits ?? 0) + (booking.used_credits ?? 0) - (booking.purchased_credits ?? 0);
+    walletCredits != null
+      ? isPackage
+        ? walletCredits
+        : walletCredits + used
+      : (booking.total_credits ?? 0) + used - purchased;
+  const finalBalance = isPackage
+    ? initialBalance + purchased - used
+    : Math.max(0, initialBalance - used);
 
   return (
     <section className="rounded-2xl border border-[var(--color-m-card-border)] bg-[var(--color-m-card)] p-5">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
         {tr.checkoutCreditsTitle}
       </h2>
-
-      {walletCredits != null ? (
-        <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
-          {tr.walletBalance}:{' '}
-          <span className="font-semibold text-[var(--color-m-text)]">{walletCredits}</span>{' '}
-          {tr.creditsUnit}
-        </p>
-      ) : null}
 
       <dl className="mt-4 space-y-2 text-sm">
         <div className="flex justify-between gap-4">
@@ -54,14 +57,11 @@ export function CheckoutSummaryCard({ booking, walletCredits }: Props) {
         <div className="flex justify-between gap-4 border-t border-[var(--color-m-card-border)] pt-3">
           <dt className="font-semibold text-[var(--color-m-text)]">{tr.checkoutFinalBalance}</dt>
           <dd className="font-semibold text-[var(--color-m-primary-text)]">
-            {booking.total_credits}
+            {finalBalance}
           </dd>
         </div>
       </dl>
 
-      <p className="mt-4 rounded-xl bg-[var(--color-m-bg)] p-3 text-xs text-[var(--color-text-muted)]">
-        {tr.checkoutDummyNotice}
-      </p>
     </section>
   );
 }

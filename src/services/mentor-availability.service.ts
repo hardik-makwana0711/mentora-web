@@ -13,6 +13,8 @@ export type AvailabilityOverride =
   | { date: string; kind: 'custom_hours'; ranges: TimeRange[] };
 
 export type MentorAvailabilityPayload = {
+  /** IANA zone the hours are written in (the mentor's device zone). */
+  timeZone?: string;
   weeklyAvailability: WeeklyAvailabilityDay[];
   overrides: AvailabilityOverride[];
 };
