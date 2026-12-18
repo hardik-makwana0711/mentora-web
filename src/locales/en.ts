@@ -344,11 +344,13 @@ export const en = {
   continueToPayment: 'Continue to payment',
   paymentPlaceholder: 'Payment flow will be connected in a later step.',
   bookingErrNoCredits: 'You do not have enough credits. Add credits to your wallet to book.',
-  bookingErrMentorCalendar: 'This mentor has not connected their lesson calendar yet. Please try again later.',
+  bookingErrMentorCalendar:
+    'This mentor has not connected their lesson calendar yet. Please try again later.',
   bookingErrSlotTaken: 'That time is no longer available. Please pick another time.',
   bookingErrMentorUnavailable: 'This mentor is not taking bookings right now.',
   availabilityTimeZoneNote: 'Times are saved in your time zone: {tz}',
-  availabilityErrHours: 'Use whole hours (e.g. 09:00–12:00), at least 1 hour long, with no overlaps.',
+  availabilityErrHours:
+    'Use whole hours (e.g. 09:00–12:00), at least 1 hour long, with no overlaps.',
   availabilityErrAccount: 'Could not save. Your mentor account must be active and approved.',
   timesShownInZone: 'Times are shown in your time zone: {tz}',
   checkoutTitle: 'Confirm booking',
@@ -1516,8 +1518,7 @@ export const en = {
   registerLegalAgreementPrefix: 'By registering, you agree to our',
   registerLegalAgreementJoiner: 'and',
   orDivider: 'or',
-  googleSignInRolesNote:
-    'Students can continue with Google using the email their parent added.',
+  googleSignInRolesNote: 'Students can continue with Google using the email their parent added.',
   googleSignInUnavailable:
     'Google sign-in is not available right now. Please use your email and password.',
   googleSignInNotAllowed: 'This account cannot use Google sign-in.',
@@ -1528,6 +1529,7 @@ export const en = {
   googleCalendarNotConnected:
     'Connect your Google Calendar so new lessons appear in your calendar and you host the Google Meet.',
   googleCalendarUsingPlatform: 'Until then, Mentora creates the Meet link for your lessons.',
+  googleCalendarRequiredNote: "Parents can't book you until you connect your Google Calendar.",
   googleCalendarNeedsReconnect:
     'Google access was removed. Connect again so lessons keep going to your calendar.',
   googleCalendarConnect: 'Connect Google Calendar',
