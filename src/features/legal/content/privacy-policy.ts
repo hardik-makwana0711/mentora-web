@@ -1,6 +1,6 @@
 import type { LegalSection } from '@/features/legal/components/LegalPageLayout';
 
-export const privacyPolicyLastUpdated = 'November 23, 2026';
+export const privacyPolicyLastUpdated = 'December 18, 2026';
 
 export const privacyPolicyIntro = [
   'This Privacy Policy explains how Aurion Ventures LLC ("Aurion Ventures," "Mentora," "we," "us," or "our") collects, uses, stores, and protects information when you use the Mentora mobile application, website, and related services.',
@@ -185,9 +185,10 @@ export const privacyPolicySections: LegalSection[] = [
         type: 'ul',
         items: [
           'Amazon Web Services (AWS) for hosting and cloud infrastructure',
-          'Elastic Email / SMTP services for transactional emails and service notifications',
+          'Amazon Simple Email Service (Amazon SES) for transactional emails and service notifications',
           'Google Meet or similar video meeting tools for lesson links',
-          'Gemini AI or similar AI service providers for AI-supported learning features',
+          'Google Gemini API for AI-supported learning features, such as lesson summaries and quizzes',
+          'Recall.ai for the optional lesson note-taker, which joins a Google Meet lesson to produce a transcript for the lesson summary',
           'Analytics, crash reporting, security, or operational tools',
           'Future payment processors, if payment features are introduced',
         ],
@@ -231,6 +232,19 @@ export const privacyPolicySections: LegalSection[] = [
           'People at Mentora do not read Google user data, except with your permission, for security purposes, or as required by law.',
           'You can disconnect Google Calendar at any time in your Mentora profile. We then revoke Mentora’s access with Google and delete the stored token. You can also remove access at https://myaccount.google.com/permissions, or email info@mentoratr.com to delete your data.',
         ],
+      },
+      { type: 'h3', text: 'Google User Data and AI' },
+      {
+        type: 'ul',
+        items: [
+          'Google user data received through Google APIs (your Google sign-in details and the lesson events Mentora manages in Google Calendar) is never sent to any AI or machine-learning service, including Google Gemini and Recall.ai.',
+          'Google user data is never used to develop, improve, or train AI or machine-learning models, whether our own or a third party’s.',
+          'Mentora’s AI features work only on lesson content inside Mentora, such as lesson transcripts, notes, and materials, and not on data received from Google APIs.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The use of raw or derived user data received from Google Workspace APIs will adhere to the Google User Data Policy, including the Limited Use requirements.',
       },
       {
         type: 'p',

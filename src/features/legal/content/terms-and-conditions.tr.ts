@@ -107,12 +107,18 @@ export const termsSectionsTr: LegalSection[] = [
   {
     title: 'Rezervasyonlar ve Dersler',
     blocks: [
-      { type: 'p', text: 'Kullanıcılar Mentora üzerinden ders rezervasyonu yapabilir, dersleri yönetebilir veya derslere katılabilir.' },
+      {
+        type: 'p',
+        text: 'Kullanıcılar Mentora üzerinden ders rezervasyonu yapabilir, dersleri yönetebilir veya derslere katılabilir.',
+      },
       {
         type: 'p',
         text: 'Ders müsaitliği, iptal kuralları, iadeler, krediler ve rezervasyon koşulları; uygulamada sunulan hizmete, mentora veya pakete göre değişebilir.',
       },
-      { type: 'p', text: 'Kullanıcılar derslere saygılı bir şekilde ve zamanında katılmayı kabul eder.' },
+      {
+        type: 'p',
+        text: 'Kullanıcılar derslere saygılı bir şekilde ve zamanında katılmayı kabul eder.',
+      },
       {
         type: 'p',
         text: 'Mentora belirli bir akademik sonucu, sınav başarısını, not artışını veya öğrenme çıktısını garanti etmez.',
@@ -201,7 +207,10 @@ export const termsSectionsTr: LegalSection[] = [
         type: 'p',
         text: 'Mentora, kullanıcıların veya mentorların eğitim içerikleri, mesajlar, belgeler, notlar, özetler, quizler veya diğer materyalleri yüklemesine, göndermesine, oluşturmasına ya da paylaşmasına olanak tanıyabilir.',
       },
-      { type: 'p', text: 'Kullanıcılar yükledikleri, gönderdikleri veya paylaştıkları içerikten sorumludur.' },
+      {
+        type: 'p',
+        text: 'Kullanıcılar yükledikleri, gönderdikleri veya paylaştıkları içerikten sorumludur.',
+      },
       { type: 'p', text: 'İçerik yükleyerek veya paylaşarak şunları onaylarsınız:' },
       {
         type: 'ul',
@@ -253,14 +262,17 @@ export const termsSectionsTr: LegalSection[] = [
         type: 'ul',
         items: [
           'AWS gibi bulut barındırma sağlayıcıları',
-          'Elastic Email gibi e-posta ve SMTP sağlayıcıları',
+          'Amazon SES gibi e-posta sağlayıcıları',
           'Google Meet gibi görüntülü görüşme araçları',
           'Gemini AI gibi yapay zekâ sağlayıcıları',
           'Analiz, hata raporlama, güvenlik veya operasyon araçları',
           'Ödeme özellikleri eklenirse ödeme kuruluşları',
         ],
       },
-      { type: 'p', text: 'Üçüncü taraf hizmetlerin kendi kullanım şartları ve gizlilik politikaları olabilir.' },
+      {
+        type: 'p',
+        text: 'Üçüncü taraf hizmetlerin kendi kullanım şartları ve gizlilik politikaları olabilir.',
+      },
       {
         type: 'p',
         text: 'Mentora, kendi kontrolünde olmayan üçüncü taraf hizmetlerden sorumlu değildir.',
@@ -292,7 +304,10 @@ export const termsSectionsTr: LegalSection[] = [
   {
     title: 'Hesabın Askıya Alınması veya Kapatılması',
     blocks: [
-      { type: 'p', text: 'Aşağıdaki durumlarda Mentora erişimini askıya alabilir veya sonlandırabiliriz:' },
+      {
+        type: 'p',
+        text: 'Aşağıdaki durumlarda Mentora erişimini askıya alabilir veya sonlandırabiliriz:',
+      },
       {
         type: 'ul',
         items: [

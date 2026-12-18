@@ -251,7 +251,7 @@ export const termsSections: LegalSection[] = [
         type: 'ul',
         items: [
           'Cloud hosting providers such as AWS',
-          'Email and SMTP providers such as Elastic Email',
+          'Email providers such as Amazon SES',
           'Video meeting tools such as Google Meet',
           'AI providers such as Gemini AI',
           'Analytics, crash reporting, security, or operational tools',
