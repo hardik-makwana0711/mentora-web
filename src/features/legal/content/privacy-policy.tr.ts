@@ -2,7 +2,7 @@ import type { LegalSection } from '@/features/legal/components/LegalPageLayout';
 
 // Turkish version of privacy-policy.ts. Keep both files in step when the policy changes.
 
-export const privacyPolicyLastUpdatedTr = '23 Kasım 2026';
+export const privacyPolicyLastUpdatedTr = '18 Aralık 2026';
 
 export const privacyPolicyIntroTr = [
   'Bu Gizlilik Politikası, Aurion Ventures LLC’nin ("Aurion Ventures", "Mentora", "biz" veya "bizim") Mentora mobil uygulamasını, web sitesini ve ilgili hizmetleri kullandığınızda bilgileri nasıl topladığını, kullandığını, sakladığını ve koruduğunu açıklar.',
@@ -187,9 +187,10 @@ export const privacyPolicySectionsTr: LegalSection[] = [
         type: 'ul',
         items: [
           'Barındırma ve bulut altyapısı için Amazon Web Services (AWS)',
-          'İşlem e-postaları ve hizmet bildirimleri için Elastic Email / SMTP hizmetleri',
+          'İşlem e-postaları ve hizmet bildirimleri için Amazon Simple Email Service (Amazon SES)',
           'Ders bağlantıları için Google Meet veya benzeri görüntülü görüşme araçları',
-          'Yapay zekâ destekli öğrenme özellikleri için Gemini AI veya benzeri yapay zekâ hizmet sağlayıcıları',
+          'Ders özetleri ve quizler gibi yapay zekâ destekli öğrenme özellikleri için Google Gemini API',
+          'İsteğe bağlı ders not alıcısı için Recall.ai; ders özetine yönelik transkript oluşturmak üzere Google Meet dersine katılır',
           'Analiz, hata raporlama, güvenlik veya operasyon araçları',
           'Ödeme özellikleri eklenirse ileride kullanılacak ödeme kuruluşları',
         ],
@@ -233,6 +234,19 @@ export const privacyPolicySectionsTr: LegalSection[] = [
           'Mentora çalışanları Google kullanıcı verilerini; sizin izniniz olmadan, güvenlik amaçları dışında veya yasa gerektirmedikçe okumaz.',
           'Google Takvim bağlantısını Mentora profilinizden istediğiniz zaman kaldırabilirsiniz. Bu durumda Mentora’nın Google erişimini iptal eder ve saklanan belirteci sileriz. Erişimi https://myaccount.google.com/permissions adresinden de kaldırabilir veya verilerinizin silinmesi için info@mentoratr.com adresine yazabilirsiniz.',
         ],
+      },
+      { type: 'h3', text: 'Google Kullanıcı Verileri ve Yapay Zekâ' },
+      {
+        type: 'ul',
+        items: [
+          'Google API’leri aracılığıyla alınan Google kullanıcı verileri (Google ile giriş bilgileriniz ve Mentora’nın Google Takvim’de yönettiği ders etkinlikleri), Google Gemini ve Recall.ai dahil hiçbir yapay zekâ veya makine öğrenimi hizmetine gönderilmez.',
+          'Google kullanıcı verileri, bize veya üçüncü bir tarafa ait hiçbir yapay zekâ veya makine öğrenimi modelini geliştirmek, iyileştirmek ya da eğitmek için kullanılmaz.',
+          'Mentora’nın yapay zekâ özellikleri yalnızca Mentora içindeki ders içerikleri (ders transkriptleri, notlar ve materyaller) üzerinde çalışır; Google API’lerinden alınan veriler üzerinde çalışmaz.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Google Workspace API’lerinden alınan ham veya türetilmiş kullanıcı verilerinin kullanımı, Sınırlı Kullanım gereklilikleri dahil olmak üzere Google Kullanıcı Verileri Politikasına uygun olacaktır.',
       },
       {
         type: 'p',
@@ -288,7 +302,10 @@ export const privacyPolicySectionsTr: LegalSection[] = [
   {
     title: 'Bildirimler ve E-postalar',
     blocks: [
-      { type: 'p', text: 'Mentora aşağıdaki konularda hizmetle ilgili e-postalar veya bildirimler gönderebilir:' },
+      {
+        type: 'p',
+        text: 'Mentora aşağıdaki konularda hizmetle ilgili e-postalar veya bildirimler gönderebilir:',
+      },
       {
         type: 'ul',
         items: [
@@ -323,7 +340,10 @@ export const privacyPolicySectionsTr: LegalSection[] = [
   {
     title: 'Veri Saklama Süresi',
     blocks: [
-      { type: 'p', text: 'Kişisel bilgileri yalnızca şu amaçlar için gerektiği süre boyunca saklarız:' },
+      {
+        type: 'p',
+        text: 'Kişisel bilgileri yalnızca şu amaçlar için gerektiği süre boyunca saklarız:',
+      },
       {
         type: 'ul',
         items: [
@@ -335,18 +355,27 @@ export const privacyPolicySectionsTr: LegalSection[] = [
           'Sözleşmelerimizi uygulamak',
         ],
       },
-      { type: 'p', text: 'Bilgilere artık ihtiyaç duyulmadığında bunları silebilir veya anonim hâle getirebiliriz.' },
+      {
+        type: 'p',
+        text: 'Bilgilere artık ihtiyaç duyulmadığında bunları silebilir veya anonim hâle getirebiliriz.',
+      },
     ],
   },
   {
     title: 'Hesap ve Veri Silme',
     blocks: [
-      { type: 'p', text: 'Kullanıcılar hesaplarının silinmesini istedikleri zaman talep edebilir.' },
+      {
+        type: 'p',
+        text: 'Kullanıcılar hesaplarının silinmesini istedikleri zaman talep edebilir.',
+      },
       {
         type: 'p',
         text: 'Uygulama içinde hesap silme özelliği varsa kullanıcılar hesaplarını hesap ayarlarından veya ilgili silme sayfasından silebilir.',
       },
-      { type: 'p', text: 'Kullanıcılar silme talebini info@mentoratr.com adresine yazarak da iletebilir.' },
+      {
+        type: 'p',
+        text: 'Kullanıcılar silme talebini info@mentoratr.com adresine yazarak da iletebilir.',
+      },
       {
         type: 'p',
         text: 'Bir silme talebi aldıktan sonra; hukuki, güvenlik, dolandırıcılığı önleme, ödeme, uyuşmazlık çözümü veya uyum amaçlarıyla belirli bilgileri saklamamız gerekmedikçe ya da buna izin verilmedikçe kişisel bilgileri siler veya anonim hâle getiririz.',
