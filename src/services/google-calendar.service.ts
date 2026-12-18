@@ -10,6 +10,8 @@ export interface GoogleCalendarStatus {
   connected_at: string | null;
   /** whose calendar new lessons use */
   lessons_use: 'mentor' | 'platform' | 'none';
+  /** true when parents cannot book this mentor until the calendar is connected (older servers omit it) */
+  required_for_booking?: boolean;
 }
 
 export async function fetchGoogleCalendarStatus(): Promise<GoogleCalendarStatus> {

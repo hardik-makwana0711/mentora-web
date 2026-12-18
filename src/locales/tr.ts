@@ -349,11 +349,13 @@ export const tr: { [K in keyof Strings]: string } = {
   continueToPayment: 'Ödemeye devam',
   paymentPlaceholder: 'Ödeme akışı bir sonraki adımda bağlanacak.',
   bookingErrNoCredits: 'Yeterli krediniz yok. Ders ayırmak için cüzdanınıza kredi ekleyin.',
-  bookingErrMentorCalendar: 'Bu mentor henüz ders takvimini bağlamadı. Lütfen daha sonra tekrar deneyin.',
+  bookingErrMentorCalendar:
+    'Bu mentor henüz ders takvimini bağlamadı. Lütfen daha sonra tekrar deneyin.',
   bookingErrSlotTaken: 'Seçtiğiniz saat artık müsait değil. Lütfen başka bir saat seçin.',
   bookingErrMentorUnavailable: 'Bu mentor şu anda ders kabul etmiyor.',
   availabilityTimeZoneNote: 'Saatler sizin saat diliminizde kaydedilir: {tz}',
-  availabilityErrHours: 'Saatler tam saat olmalı (ör. 09:00–12:00), en az 1 saat sürmeli ve çakışmamalı.',
+  availabilityErrHours:
+    'Saatler tam saat olmalı (ör. 09:00–12:00), en az 1 saat sürmeli ve çakışmamalı.',
   availabilityErrAccount: 'Kaydedilemedi. Mentor hesabınız aktif ve onaylı olmalı.',
   timesShownInZone: 'Saatler sizin saat diliminizde: {tz}',
   checkoutTitle: 'Rezervasyonu onayla',
@@ -1529,6 +1531,7 @@ export const tr: { [K in keyof Strings]: string } = {
   googleCalendarNotConnected:
     'Yeni derslerin takviminizde görünmesi ve Google Meet toplantısını sizin yönetmeniz için Google Takviminizi bağlayın.',
   googleCalendarUsingPlatform: 'Bağlayana kadar ders Meet bağlantılarını Mentora oluşturur.',
+  googleCalendarRequiredNote: 'Google Takviminizi bağlayana kadar veliler sizden ders alamaz.',
   googleCalendarNeedsReconnect:
     'Google erişimi kaldırıldı. Derslerin takviminize eklenmeye devam etmesi için tekrar bağlayın.',
   googleCalendarConnect: 'Google Takvimi bağla',

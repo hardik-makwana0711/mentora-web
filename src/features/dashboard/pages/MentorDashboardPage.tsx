@@ -32,6 +32,7 @@ import {
   type PendingWorkItem,
 } from '@/features/dashboard/components/MentorPendingWork';
 import { useRefetchOnVisible } from '@/hooks/use-refetch-on-visible';
+import { GoogleCalendarCard } from '@/features/profile/components/GoogleCalendarCard';
 
 export default function MentorDashboardPage() {
   const tr = useStrings();
@@ -198,6 +199,8 @@ export default function MentorDashboardPage() {
       </motion.div>
 
       <div className="mt-6 flex flex-col gap-5">
+        <GoogleCalendarCard hideWhenConnected />
+
         <MentorOverviewStats
           todayLessons={data.today_schedule.length}
           pendingRequests={pendingRequests}

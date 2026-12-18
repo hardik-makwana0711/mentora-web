@@ -18,7 +18,9 @@ const QK = ['google-calendar', 'status'] as const;
  * Mentor: connect their own Google Calendar so lessons go on their calendar and they host the Meet.
  * Hidden until the server has Google Calendar sign-in set up.
  */
-export function GoogleCalendarCard() {
+export function GoogleCalendarCard({
+  hideWhenConnected = false,
+}: { hideWhenConnected?: boolean } = {}) {
   const tr = useStrings();
   const qc = useQueryClient();
   const [params, setParams] = useSearchParams();
@@ -62,6 +64,7 @@ export function GoogleCalendarCard() {
 
   const s = status.data;
   if (!s?.available) return null;
+  if (hideWhenConnected && s.connected) return null;
 
   const connected = s.connected;
   const Icon = connected ? CalendarCheck2 : s.needs_reconnect ? TriangleAlert : CalendarPlus;
@@ -90,7 +93,11 @@ export function GoogleCalendarCard() {
                 ? tr.googleCalendarNeedsReconnect
                 : tr.googleCalendarNotConnected}
           </p>
-          {!connected && s.lessons_use === 'platform' ? (
+          {!connected && s.required_for_booking ? (
+            <p className="mt-1 text-xs font-medium text-[var(--color-m-error)]">
+              {tr.googleCalendarRequiredNote}
+            </p>
+          ) : !connected && s.lessons_use === 'platform' ? (
             <p className="mt-1 text-xs text-[var(--color-m-text-muted)]">
               {tr.googleCalendarUsingPlatform}
             </p>
