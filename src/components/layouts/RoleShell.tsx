@@ -16,6 +16,7 @@ import { ProfileMenuDropdown } from '@/components/layouts/ProfileMenuDropdown';
 import { getDateFnsLocale } from '@/lib/date-locale';
 import { cn } from '@/lib/utils';
 import { useUnreadMessageTotal } from '@/features/messages/hooks/useUnreadMessageTotal';
+import { GoogleCalendarPrompt } from '@/features/profile/components/GoogleCalendarPrompt';
 import { useMentorVerificationGate } from '@/features/mentor-verification/hooks/useMentorVerificationGate';
 import type { NavItem } from '@/components/layouts/nav-config';
 
@@ -292,6 +293,8 @@ export function RoleShell({
           </button>
         </nav>
       </Drawer>
+
+      {roleBase === '/mentor' ? <GoogleCalendarPrompt /> : null}
 
       <LogoutConfirmModal
         open={logoutOpen}

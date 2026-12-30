@@ -1534,6 +1534,9 @@ export const en = {
     'Google access was removed. Connect again so lessons keep going to your calendar.',
   googleCalendarConnect: 'Connect Google Calendar',
   googleCalendarReconnect: 'Connect again',
+  googleCalendarLater: 'Later',
+  googleCalendarPromptAllow:
+    'Google will ask for permission. Press Allow and you are done: you only do this once.',
   googleCalendarDisconnect: 'Disconnect',
   googleCalendarConnectedToast: 'Google Calendar connected',
   googleCalendarDisconnectedToast: 'Google Calendar disconnected',
