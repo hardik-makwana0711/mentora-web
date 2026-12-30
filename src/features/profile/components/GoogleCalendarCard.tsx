@@ -12,7 +12,7 @@ import {
   startGoogleCalendarConnect,
 } from '@/services/google-calendar.service';
 
-const QK = ['google-calendar', 'status'] as const;
+export const GOOGLE_CALENDAR_STATUS_KEY = ['google-calendar', 'status'] as const;
 
 /**
  * Mentor: connect their own Google Calendar so lessons go on their calendar and they host the Meet.
@@ -26,7 +26,11 @@ export function GoogleCalendarCard({
   const [params, setParams] = useSearchParams();
   const [redirecting, setRedirecting] = useState(false);
 
-  const status = useQuery({ queryKey: QK, queryFn: fetchGoogleCalendarStatus, staleTime: 60_000 });
+  const status = useQuery({
+    queryKey: GOOGLE_CALENDAR_STATUS_KEY,
+    queryFn: fetchGoogleCalendarStatus,
+    staleTime: 60_000,
+  });
 
   // Result of Google's redirect back to /mentor/profile?google_calendar=connected|error
   useEffect(() => {
@@ -42,7 +46,7 @@ export function GoogleCalendarCard({
     next.delete('google_calendar');
     next.delete('reason');
     setParams(next, { replace: true });
-    void qc.invalidateQueries({ queryKey: QK });
+    void qc.invalidateQueries({ queryKey: GOOGLE_CALENDAR_STATUS_KEY });
   }, [params, setParams, qc, tr]);
 
   const connect = useMutation({
@@ -57,7 +61,7 @@ export function GoogleCalendarCard({
   const disconnect = useMutation({
     mutationFn: disconnectGoogleCalendar,
     onSuccess: (data) => {
-      qc.setQueryData(QK, data);
+      qc.setQueryData(GOOGLE_CALENDAR_STATUS_KEY, data);
       toast.success(tr.googleCalendarDisconnectedToast);
     },
   });

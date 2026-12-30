@@ -19,6 +19,13 @@ interface AuthState {
   setUser: (user: User | null) => void;
 }
 
+/** Per-account data without a user id in its key must not carry over to the next login. */
+function clearUserQueries() {
+  queryClient.removeQueries({ queryKey: qk.profileScope });
+  queryClient.removeQueries({ queryKey: qk.mentorVerification });
+  queryClient.removeQueries({ queryKey: ['google-calendar'] });
+}
+
 export const useAuthStore = create<AuthState>((set) => ({
   status: 'bootstrapping',
   user: null,
@@ -40,7 +47,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       const { user } = await authService.me();
       set({ user, role: user.role, status: 'ready' });
     } catch {
-      queryClient.removeQueries({ queryKey: qk.profileScope });
+      clearUserQueries();
       tokenStorage.clear();
       setAuthHeader(null);
       set({ user: null, role: null, status: 'ready' });
@@ -50,7 +57,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   login: async (login_identifier, password) => {
     const { tokens, user } = await authService.login({ login_identifier, password });
     if (!tokens?.access_token) throw new Error('Doğrulanmamış hesap veya eksik oturum.');
-    queryClient.removeQueries({ queryKey: qk.profileScope });
+    clearUserQueries();
     tokenStorage.setTokens(tokens.access_token, tokens.refresh_token ?? '');
     setAuthHeader(tokens.access_token);
     set({ user, role: user.role, status: 'ready' });
@@ -59,7 +66,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   loginWithGoogle: async (input) => {
     const { tokens, user } = await authService.loginWithGoogle(input);
     if (!tokens?.access_token) throw new Error('Missing session');
-    queryClient.removeQueries({ queryKey: qk.profileScope });
+    clearUserQueries();
     tokenStorage.setTokens(tokens.access_token, tokens.refresh_token ?? '');
     setAuthHeader(tokens.access_token);
     set({ user, role: user.role, status: 'ready' });
@@ -67,7 +74,7 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   logout: async () => {
     await authService.logout();
-    queryClient.removeQueries({ queryKey: qk.profileScope });
+    clearUserQueries();
     set({ user: null, role: null, status: 'ready' });
   },
 }));

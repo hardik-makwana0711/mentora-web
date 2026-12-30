@@ -1536,6 +1536,9 @@ export const tr: { [K in keyof Strings]: string } = {
     'Google erişimi kaldırıldı. Derslerin takviminize eklenmeye devam etmesi için tekrar bağlayın.',
   googleCalendarConnect: 'Google Takvimi bağla',
   googleCalendarReconnect: 'Tekrar bağla',
+  googleCalendarLater: 'Daha sonra',
+  googleCalendarPromptAllow:
+    'Google izin isteyecek. İzin ver düğmesine basmanız yeterli, bunu yalnızca bir kez yaparsınız.',
   googleCalendarDisconnect: 'Bağlantıyı kes',
   googleCalendarConnectedToast: 'Google Takvim bağlandı',
   googleCalendarDisconnectedToast: 'Google Takvim bağlantısı kesildi',
